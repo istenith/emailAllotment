@@ -1,0 +1,49 @@
+# Dependencies
+**/node_modules
+
+# Build output
+**/dist
+**/dist-ssr
+**/out
+**/build
+*.tgz
+*.tsbuildinfo
+
+# Logs
+**/logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+combined.log
+error.log
+report.[0-9]_.[0-9]_.[0-9]_.[0-9]_.json
+
+# Environment variables
+.env
+.env.*
+*.local
+
+# Caches
+.cache
+.eslintcache
+
+# Coverage
+coverage/
+*.lcov
+
+# IDE and OS files
+.idea/
+.vscode/
+!.vscode/extensions.json
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Generated files
+/emailBackend/generated/prisma

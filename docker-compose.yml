@@ -1,0 +1,61 @@
+services:
+  db:
+    image: postgres:16-alpine
+    restart: always
+    environment:
+      POSTGRES_DB: postgres
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: password
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d postgres"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  redis:
+    image: redis:7-alpine
+    restart: always
+    ports:
+      - "6379:6379"
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./emailBackend
+      dockerfile: Dockerfile
+    restart: always
+    env_file:
+      - ./emailBackend/.env
+    environment:
+      DATABASE_URL: postgres://postgres:password@db:5432/postgres?schema=public
+    ports:
+      - "3000:3000"
+    depends_on:
+      db:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    command: bun run index.ts
+
+  frontend:
+    build:
+      context: ./emailFrontend
+      dockerfile: Dockerfile
+    restart: always
+    env_file:
+      - ./emailFrontend/.env
+    ports:
+      - "4173:4173"
+    depends_on:
+      - backend
+
+volumes:
+  db-data:
